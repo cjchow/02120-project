@@ -184,12 +184,12 @@ aside { display: flex; flex-direction: column; gap: 10px; min-width: 0; min-heig
 
   <section class="console" aria-label="Simulation controls">
     <span class="console-label">Simulation controls</span>
-    <label class="toggle"><input type="checkbox" id="soot" checked><span class="track"></span>
+    <label class="toggle"><input type="checkbox" id="soot"><span class="track"></span>
       <span>Soot<small>from global wildfires</small></span></label>
-    <label class="toggle"><input type="checkbox" id="sulf" checked><span class="track"></span>
+    <label class="toggle"><input type="checkbox" id="sulf"><span class="track"></span>
       <span>Sulfate<small>from vaporized rock</small></span></label>
     <button id="run" type="button">Run simulation</button>
-    <div class="showing" aria-live="polite">Showing: <b id="showing">Soot + sulfate</b></div>
+    <div class="showing" aria-live="polite">Showing: <b id="showing">Neither (control)</b></div>
   </section>
 
   <div class="main">
@@ -732,7 +732,7 @@ function report(key) {
 
 const soot = document.getElementById('soot'), sulf = document.getElementById('sulf'), btn = document.getElementById('run');
 const pick = () => soot.checked && sulf.checked ? 'both' : soot.checked ? 'soot' : sulf.checked ? 'sulfate' : 'neither';
-let shown = 'both';
+let shown = 'neither';
 const mark = () => btn.classList.toggle('stale', pick() !== shown);
 soot.addEventListener('change', mark); sulf.addEventListener('change', mark);
 btn.addEventListener('click', () => {
@@ -748,8 +748,8 @@ fetch('data.json')
   .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
   .then(d => {
     DATA = d; X = DATA.x; YRS = DATA.years; HOVER_T = YRS.map(when);
-    buildHerd('both');
-    if (window.Plotly) { draw('both'); }
+    buildHerd('neither');
+    if (window.Plotly) { draw('neither'); }
     else { document.getElementById('term').textContent = 'The graph library did not load. Check your internet connection and reload.'; }
     btn.disabled = false;
   })

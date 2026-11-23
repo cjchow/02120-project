@@ -1,4 +1,4 @@
-from main import optical_depth, productivity, food_web_step, recovery_time
+from main import optical_depth, productivity, food_web_step, recovery_time, run, T0
 import numpy as np
 
 def test_optical_depth():
@@ -97,6 +97,22 @@ def test_recovery_time():
     joe = recovery_time(time_in_years, row2)
     assert np.isnan(joe)
 
+def test_control():
+    """
+    tests the control scenario of this simulation
+    ensure that Temp (Ts) and web are  flat lines (at 288K and 1.0 respectively) when there's no asteroid impact (aka when tau = 0, or there is no haze from either soot or sulfate)
+    """
+    t, trans, Ts, Td, prod, web = run(0,1,0,1)
+
+    #Ts and web are lists of temperatures/population percentages, so we can't test the whole list against the original value bc that wouldn't work
+    # instead, find the biggest gap's magnitude and check that it's within a 1e-9 tolerance
+    biggest_gap_Ts = np.max(np.abs(Ts-T0))
+    assert abs(biggest_gap_Ts) < 1e-9
+
+    biggest_gap_web = np.max(np.abs(web - 1.0))
+    assert abs(biggest_gap_web) < 1e-9
+
+test_control()
 test_recovery_time()
 test_optical_depth()
 test_productivity()
