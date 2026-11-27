@@ -709,7 +709,7 @@ function draw(key) {
 
 function pad(s, w) { s = String(s); return ' '.repeat(Math.max(0, w - s.length)) + s; }
 function report(key) {
-  const r = DATA.scenarios[key].report, L = ['producers ', 'herbivores', 'predators '];
+  const r = DATA.scenarios[key].report, L = ['Producers ', 'Herbivores', 'Predators '];
   let o = `<span class="h">${NAMES[key]}</span>\n`;
   if (!r) {
     // data.json has no "report" yet (export_data.py will add it later)
@@ -718,13 +718,13 @@ function report(key) {
     document.getElementById('term').innerHTML = o;
     return;
   }
-  o += `  peak cooling:          <span class="k">${pad(r.peak_cooling.toFixed(1), 5)} K</span>\n`;
-  o += `  years below freezing:  <span class="k">${pad(r.yrs_freezing.toFixed(1), 5)}</span>\n`;
-  o += `  years photosynth <10%: <span class="k">${pad(r.yrs_dark.toFixed(1), 5)}</span>\n\n`;
+  o += `  Peak Cooling:          <span class="k">${pad(r.peak_cooling.toFixed(1), 5)} K</span>\n`;
+  o += `  Years Below Freezing:  <span class="k">${pad(r.yrs_freezing.toFixed(1), 5)}</span>\n`;
+  o += `  Years Photosynthesis <10%: <span class="k">${pad(r.yrs_dark.toFixed(1), 5)}</span>\n\n`;
   r.levels.forEach((l, j) => {
-    o += `  ${L[j]} min <span class="k">${(l.min * 100).toFixed(1)}%</span>\n`;
-    o += l.below10 == null ? `    <span class="dim">never below 10%</span>\n` : `    below 10% at year <span class="k">${l.below10.toFixed(2)}</span>\n`;
-    o += l.min >= 0.75 ? `    <span class="dim">never needed to recover</span>\n` : `    back to 75% at year <span class="k">${l.recover.toFixed(1)}</span>\n`;
+    o += `  ${L[j]} Minimum: <span class="k">${(l.min * 100).toFixed(1)}%</span>\n`;
+    o += l.below10 == null ? `    <span class="dim">Never below 10%</span>\n` : `    Below 10% at Year <span class="k">${l.below10.toFixed(2)}</span>\n`;
+    o += l.min >= 0.75 ? `    <span class="dim">Never needed to recover</span>\n` : `    Back to 75% at Year <span class="k">${l.recover.toFixed(1)}</span>\n`;
   });
   if (key === 'neither') o += `\n<span class="dim">  No aerosols: temperature stays at\n  T0 = 288 K. Check passes.</span>`;
   document.getElementById('term').innerHTML = o;

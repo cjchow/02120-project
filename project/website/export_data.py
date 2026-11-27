@@ -1,7 +1,7 @@
 import json
 import sys
 sys.path.append("../simulation")
-from main import run
+from main import run, T0, years_where, recovery_time, first_low
 import numpy
 
 def symlog_x(t: float) -> float:
@@ -54,7 +54,40 @@ def scenario_dict(results, idx):
         "trans": trans[idx].tolist(),
         "prod":  prod[idx].tolist(),
         "web": web[idx].tolist(),
+        "report": report_dict(results),
     }
+
+def clean(value):
+    """
+    turns nan into None so data.json doesn't crash
+    """
+    if numpy.isnan(value) == True:
+        return None
+    return float(value)
+
+def report_dict(results):
+    """
+    converts the report numbers shown in the terminal when the simulation is run into a dictionary
+    """
+    t, trans, Ts, Td, prod, web = results    # unpack what run() returns (aka results)
+    
+    levels = []
+    for i in range(3):
+        levels.append({
+            "min": float(web[:,i].min()),
+            "below10": clean(first_low(t, web[:,i], 0.1)), # gives the year population i first dropped below 10%
+            "recover": clean(recovery_time(t, web[:,i]))
+        })
+    
+    report = {
+        "peak_cooling": float(T0 - Ts.min()), 
+        "yrs_freezing": float(years_where(t, Ts < 273.15)), # freezing point of water in Kelvin is 273.15
+        "yrs_dark": float(years_where(t, prod < 0.1)), # 0.1 is the 10% threshhold of minimum photosynthesis production used in the simulation 
+        "levels": levels
+    }
+
+
+    return report
 
 def main():
     #   tau_soot, t_soot, tau_sulf, t_sulf, years=60, deep=True, floor = 1e-4)

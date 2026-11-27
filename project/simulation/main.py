@@ -91,6 +91,9 @@ def recovery_time(t, x, threshhold=0.75):
         
     return np.nan
 
+def first_low(t, x, threshhold):
+    return t[np.argmax(x < threshhold)] if (x < threshhold).any() else np.nan
+
 def hand_check():
     """Small constant forcing, no deep ocean: compare with the exact solution
     of the linearized one-box model, T(t) = F/lam * (1 - exp(-lam t / C))."""
@@ -106,15 +109,13 @@ def hand_check():
     print(f"Check 2 (no aerosol): max drift from T0 = {np.max(np.abs(Ts0 - T0)):.2e} K"
           f"  -> {'PASS' if np.max(np.abs(Ts0 - T0)) < 1e-6 else 'FAIL'}")
 
-
 def report(name, t, trans, Ts, prod, web):
-    first_low = lambda x, lvl: t[np.argmax(x < lvl)] if (x < lvl).any() else np.nan
     print(f"\n{name}")
     print(f"  peak cooling:              {T0 - Ts.min():5.1f} K")
     print(f"  years below freezing:      {years_where(t, Ts < 273.15):5.1f}")
     print(f"  years photosynthesis <10%: {years_where(t, prod < 0.1):5.1f}")
     for j, lbl in enumerate(["producers", "herbivores", "predators"]):
-        print(f"  {lbl:10s} fall below 10% at year {first_low(web[:, j], 0.1):5.2f},"
+        print(f"  {lbl:10s} fall below 10% at year {first_low(t, web[:, j], 0.1):5.2f},"
               f" minimum {web[:, j].min():.4f}")
 
 def main():
