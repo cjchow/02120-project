@@ -1,6 +1,8 @@
+import os
+HERE = os.path.dirname(os.path.abspath(__file__))
 import json
 import sys
-sys.path.append("../simulation")
+sys.path.append(os.path.join(HERE, "..", "simulation"))
 from main import run, T0, years_where, recovery_time, first_low
 import numpy
 
@@ -115,7 +117,7 @@ def main():
         },
     }
 
-    with open("data.json", "w") as f:
+    with open(os.path.join(HERE,"data.json"), "w") as f:
         json.dump(data, f)
         
 if __name__ == "__main__":
