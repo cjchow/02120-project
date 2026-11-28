@@ -16,7 +16,7 @@
   --yellow: #d9b54a; --yellow-ink: #9a7a1c;
   --serif: "Times New Roman", Times, "Liberation Serif", serif;
   --mono: "Courier New", Courier, monospace;
-  --bar: 110px;
+  --bar: 135px;
   color-scheme: light;
 }
 body { background: var(--bg); color: var(--ink); font-family: var(--serif); font-size: 16px; line-height: 1.4;
@@ -57,7 +57,7 @@ header p { margin: 0; flex: 1 1 420px; min-width: 0; font-size: 15px; }
 .chart { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px 2px; min-width: 0; }
 .chart h2 { margin: 0 0 0 6px; font-size: 16px; font-weight: 700; }
 .chart h2 span { font-weight: 400; font-size: 13px; opacity: .75; margin-left: 6px; }
-.plot { height: clamp(150px, calc((100dvh - var(--bar) - 355px) / 2), 330px); }
+.plot { height: clamp(150px, calc((100dvh - var(--bar) - 315px) / 2), 330px); }
 
 .left { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 aside { display: flex; flex-direction: column; gap: 10px; min-width: 0; min-height: 0; }
@@ -212,7 +212,7 @@ aside { display: flex; flex-direction: column; gap: 10px; min-width: 0; min-heig
     <aside>
   <section class="notes" aria-label="Notes">
         <!-- Each <details> is a click-to-open section, closed by default. Christina writes the text inside. -->
-        <details>
+        <details open>
         <summary>Reading the graphs</summary>
         <p>The x-axes mark time, which stretches out the first year with monthly steps, then counts on a log scale until 60 years have elapsed. Hover over the graphs for exact values.</p>
         <p>The dashed grey line displays the no-impact control, or no soot or sulfate in the sky. It remains constant at 15&deg;C (288 K) to ensure that each scenario is balanced, or that there is no drift when nothing happens.</p>
