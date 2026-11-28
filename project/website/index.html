@@ -1,3 +1,4 @@
+<meta charset="utf-8">
 <title>K-Pg Impact Winter</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -59,11 +60,16 @@ header p { margin: 0; flex: 1 1 420px; min-width: 0; font-size: 15px; }
 .plot { height: clamp(150px, calc((100dvh - var(--bar) - 250px) / 2), 330px); }
 
 aside { display: flex; flex-direction: column; gap: 10px; min-width: 0; min-height: 0; }
-.term { background: var(--ink); color: var(--peach); border-radius: 6px; padding: 12px; font-family: var(--mono);
-  font-size: 13px; line-height: 1.45; overflow-x: auto; }
-.term pre { margin: 0; font-family: inherit; white-space: pre-wrap; }
+/* summary: full-width row under the graphs, two columns (climate numbers | food-web table) */
+.term { background: var(--ink); color: var(--peach); border-radius: 6px; padding: 10px 14px; font-family: var(--mono);
+  font-size: 13px; line-height: 1.35; overflow-x: auto;
+  display: grid; grid-template-columns: auto auto auto; justify-content: start; gap: 6px 48px; }
+.term pre { margin: 0; font-family: inherit; white-space: pre; }
 .term .k { color: var(--green); } .term .h { color: #f3e6d6; font-weight: 700; } .term .dim { opacity: .65; }
-.notes { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; font-size: 14px; overflow-y: auto; flex: 1 1 0; min-height: 80px; }
+/* notes: right-hand column beside the graphs, click-to-open sections */
+.notes { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; font-size: 14px;
+  overflow-y: auto; flex: 1 1 0; min-height: 80px; }
+.notes .params { font-size: 13px; opacity: .75; }
 .notes h3 { margin: 0 0 4px; font-size: 15px; }
 .notes details { margin: 0 0 6px; }
 .notes summary { cursor: pointer; font-weight: bold; font-size: 15px; padding: 2px 0; }
@@ -72,7 +78,7 @@ aside { display: flex; flex-direction: column; gap: 10px; min-width: 0; min-heig
 .notes p { margin: 0 0 6px; } .notes p:last-child { margin: 0; }
 
 @media (max-width: 980px) { .main { grid-template-columns: minmax(0, 1fr); } .notes { flex: none; } .plot { height: 240px; } }
-@media (max-width: 640px) { .grid { grid-template-columns: minmax(0, 1fr); } .showing { margin-left: 0; } }
+@media (max-width: 640px) { .grid, .term { grid-template-columns: minmax(0, 1fr); } .showing { margin-left: 0; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 /* fern-and-tree "taskbar" of animals */
 .bar { position: fixed; left: 0; right: 0; bottom: 0; height: calc(var(--bar) + env(safe-area-inset-bottom, 0px)); z-index: 20;
@@ -200,8 +206,7 @@ aside { display: flex; flex-direction: column; gap: 10px; min-width: 0; min-heig
       <div class="chart"><h2>Food web<span>biomass, % of normal (log scale)</span></h2><div class="plot" id="p-web"></div></div>
     </div>
     <aside>
-      <div class="term" aria-label="Model output"><pre id="term"></pre></div>
-      <div class="notes">
+  <section class="notes" aria-label="Notes">
         <!-- Each <details> is a click-to-open section, closed by default. Christina writes the text inside. -->
         <details>
         <summary>Reading the graphs</summary>
@@ -212,10 +217,11 @@ aside { display: flex; flex-direction: column; gap: 10px; min-width: 0; min-heig
         <summary>The animals</summary>
         <p>The animals at the bottom are drawings proportional to the model&rsquo;s food web levels. This model is a global-mean model that compares the percentage of each food web level to normal levels, and does not count specific species populations, but sample species are shown to demonstrate relative herd sizes under each scenario. A full herd is set at 8 prey and 6 predators for land and 6 groups of prey and 2 predators for the sea (assumed sizes), which update in each scenario to reflect its lowest point, saving at least 1 survivor as the refugia. The ferns, trees, and plankton (green dots) represent the producer level; the <i>Pachycephalosaurus</i>, <i>Triceratops</i>, <i>Alamosaurus</i>, fish, ammonites, belemnites, and turtles are the prey; and the <i>Tyrannosaurus rex</i>, <i>Quetzalcoatlus</i>, <i>Mosasaurus</i>, and plesiosaur are the predators. All species are from the late Cretaceous period, although <i>Quetzalcoatlus</i> is not a dinosaur but a pterosaur and the plesiosaur and <i>Mosasaurus</i> are marine reptiles.</p>
         </details>
-        <p><span class="dim">Graphs show output of <code>run()</code> (exported by <code>export_data.py</code> to <code>data.json</code>) with soot &tau; = 8.0, lasting 1.5 yr, and sulfate &tau; = 2.0, lasting 3.0 yr.</span></p>
-      </div>
+        <p class="params">Graphs show output of <code>run()</code> (exported by <code>export_data.py</code> to <code>data.json</code>) with soot &tau; = 8.0, lasting 1.5 yr, and sulfate &tau; = 2.0, lasting 3.0 yr.</p>
+  </section>
     </aside>
   </div>
+  <div class="term" aria-label="Model output"><pre id="term"></pre><pre id="term2"></pre><pre id="term3"></pre></div>
 </div>
 
 <div class="bar" id="bar" aria-label="Animals">
@@ -718,16 +724,23 @@ function report(key) {
     document.getElementById('term').innerHTML = o;
     return;
   }
-  o += `  Peak Cooling:          <span class="k">${pad(r.peak_cooling.toFixed(1), 5)} K</span>\n`;
-  o += `  Years Below Freezing:  <span class="k">${pad(r.yrs_freezing.toFixed(1), 5)}</span>\n`;
-  o += `  Years Photosynthesis <10%: <span class="k">${pad(r.yrs_dark.toFixed(1), 5)}</span>\n\n`;
+  // left column: scenario name + climate numbers
+  o += `Peak Cooling:          <span class="k">${pad(r.peak_cooling.toFixed(1), 5)} K</span>\n`;
+  o += `Years Below Freezing:  <span class="k">${pad(r.yrs_freezing.toFixed(1), 5)}</span>\n`;
+  o += `Years Photo. &lt;10%:     <span class="k">${pad(r.yrs_dark.toFixed(1), 5)}</span>`;
+  // right column: one row per food-web level (minimum, year it fell below 10%, year it got back to 75%)
+  let o2 = `<span class="dim">Level         Min  &lt;10%   75%</span>\n`;
   r.levels.forEach((l, j) => {
-    o += `  ${L[j]} Minimum: <span class="k">${(l.min * 100).toFixed(1)}%</span>\n`;
-    o += l.below10 == null ? `    <span class="dim">Never below 10%</span>\n` : `    Below 10% at Year <span class="k">${l.below10.toFixed(2)}</span>\n`;
-    o += l.min >= 0.75 ? `    <span class="dim">Never needed to recover</span>\n` : `    Back to 75% at Year <span class="k">${l.recover.toFixed(1)}</span>\n`;
+    const b = l.below10 == null ? 'never' : l.below10.toFixed(2);
+    const rec = l.min >= 0.75 ? 'never' : l.recover.toFixed(1);
+    o2 += `${L[j]} <span class="k">${pad((l.min * 100).toFixed(1) + '%', 6)} ${pad(b, 5)} ${pad(rec, 5)}</span>\n`;
   });
-  if (key === 'neither') o += `\n<span class="dim">  No aerosols: temperature stays at\n  T0 = 288 K. Check passes.</span>`;
+  // third column: key + T0 check
+  let o3 = `<span class="dim">Key\n&lt;10% = year it fell below 10%\n75%  = year it got back to 75%</span>`;
+  if (key === 'neither') o3 += `\n<span class="dim">Check: stays at T0 = 288 K</span>`;
   document.getElementById('term').innerHTML = o;
+  document.getElementById('term2').innerHTML = o2;
+  document.getElementById('term3').innerHTML = o3;
 }
 
 const soot = document.getElementById('soot'), sulf = document.getElementById('sulf'), btn = document.getElementById('run');
