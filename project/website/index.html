@@ -16,7 +16,7 @@
   --yellow: #d9b54a; --yellow-ink: #9a7a1c;
   --serif: "Times New Roman", Times, "Liberation Serif", serif;
   --mono: "Courier New", Courier, monospace;
-  --bar: 130px;
+  --bar: 110px;
   color-scheme: light;
 }
 body { background: var(--bg); color: var(--ink); font-family: var(--serif); font-size: 16px; line-height: 1.4;
@@ -96,7 +96,7 @@ aside { display: flex; flex-direction: column; gap: 10px; min-width: 0; min-heig
 .fern { position: absolute; bottom: calc(env(safe-area-inset-bottom, 0px) + 0px); width: 96px; height: 34px; background: no-repeat left bottom / 96px 34px; }
 .fern::after { content: ""; position: absolute; left: 0; right: 0; bottom: -40px; height: 44px; background: var(--green-ink); border-radius: 50% 50% 0 0 / 8px 8px 0 0; }
 .beast { position: absolute; bottom: 0; transform: translateX(-50%); transition: left 3s linear; }
-.beast.flyer { bottom: 52px; }
+.beast.flyer { bottom: 36px; }
 /* Pachycephalosaurus is short, so it always stands in front of the bigger animals (still behind the ferns) */
 .beast.sp-pachy { z-index: 1; }
 .face { transition: transform .45s ease-in-out; transform-origin: 50% 100%; }
@@ -160,7 +160,7 @@ aside { display: flex; flex-direction: column; gap: 10px; min-width: 0; min-heig
 
 /* center split: sea cliff + sea on the right half */
 #lake { left: 57%; right: 0; width: auto; top: 58px; clip-path: none; }
-#cliff { position: absolute; left: 45%; width: 16%; bottom: 0; height: 120px; z-index: 3; pointer-events: none; }
+#cliff { position: absolute; left: 45%; width: 16%; bottom: 0; height: 100px; z-index: 3; pointer-events: none; }
 .swimmer { position: absolute; transform: translate(-50%, -50%); }
 .swimmer .face { transition: transform .5s ease-in-out; }
 .swimmer svg { display: block; }
