@@ -175,7 +175,9 @@ aside { display: flex; flex-direction: column; gap: 10px; min-width: 0; min-heig
 /* flying and wading Quetzalcoatlus always sits in front of the water */
 .beast.flyer { z-index: 4; }
 .face svg.stand { display: none; }
-.beast.perched { bottom: 72px; }
+/* stand on the ledge: ledge top is ~70% up the cliff; minus 12px (.field offset) and 3px (blank space under the feet).
+   The 100px must match the #cliff height above. */
+.beast.perched { bottom: calc(100px * .7 - 15px); }
 .beast.perched .face svg:first-child { display: none; }
 .beast.perched .face svg.stand { display: block; animation: breathe 3s ease-in-out infinite; }
 .beast.perched.snatch .face svg.stand { transform-origin: 40% 100%; animation: snatch 1.3s ease-in-out 1; }
