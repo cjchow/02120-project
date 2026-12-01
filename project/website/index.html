@@ -49,7 +49,9 @@ header p { margin: 0; flex: 1 1 420px; min-width: 0; font-size: 15px; }
 #run:disabled { opacity: .7; cursor: progress; }
 #run.stale { animation: nudge 1.6s ease-in-out infinite; }
 @keyframes nudge { 50% { box-shadow: 0 2px 0 #8a4c2a, 0 0 0 5px rgb(186 108 63 / .3); } }
-.showing { margin-left: auto; font-size: 15px; }
+.showing { font-size: 15px; }
+.walk { margin-left: auto; font-size: 15px; font-weight: 700; color: var(--brown); }   /* auto margin pushes the link to the right corner */
+.walk:hover { text-decoration: none; }
 .showing b { font-size: 16px; }
 
 .main { display: grid; grid-template-columns: minmax(0, 3fr) minmax(240px, 1fr); gap: 12px; align-items: stretch; }
@@ -199,6 +201,7 @@ aside { display: flex; flex-direction: column; gap: 10px; min-width: 0; min-heig
       <span>Sulfate<small>from vaporized rock</small></span></label>
     <button id="run" type="button">Run simulation</button>
     <div class="showing" aria-live="polite">Showing: <b id="showing">Neither (control)</b></div>
+    <a class="walk" href="https://drive.google.com/file/d/1-7MwD2ej2obQrfSVRAb3fhZEvjjFabDG/view?usp=sharing" target="_blank" rel="noopener">Link to Website Walkthrough</a>
   </section>
 
   <div class="main">
@@ -690,7 +693,7 @@ const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).
 const C = { ink: css('--ink'), card: css('--card'), line: css('--line'), brown: css('--brown'),
   green: css('--green-ink'), violet: css('--violet-ink'), pink: css('--pink-ink'), yellow: css('--yellow-ink'),
   greenF: css('--green'), yellowF: css('--yellow') };
-const NAMES = { both: 'Soot + sulfate', soot: 'Soot only (like Bardeen et al.)', sulfate: 'Sulfate only (like Brugger et al.)', neither: 'Neither (control)' };
+const NAMES = { both: 'Soot + Sulfate', soot: 'Soot only (like Bardeen et al.)', sulfate: 'Sulfate only (like Brugger et al.)', neither: 'Neither (control)' };
 let X, YRS, HOVER_T;  // set once data.json has loaded
 const when = y => y < 1 ? (Math.round(y * 12) === 0 ? 'impact' : 'month ' + Math.round(y * 12)) : 'year ' + Math.round(y);
 const TICKS = { tickvals: [0, 0.5, 1, 2, 1 + Math.log10(20), 1 + Math.log10(60)], ticktext: ['0', '6 mo', '1 yr', '10', '20', '60 yr'] };

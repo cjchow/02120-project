@@ -1,4 +1,4 @@
-from export_data import symlog_x, snapshot_indices, scenario_dict
+from export_data import symlog_x, snapshot_indices, scenario_dict, clean
 import numpy as np
 
 def test_symlog_x():
@@ -59,3 +59,16 @@ def test_scenario_dict():
     assert scenario_dict(results2, idx)["trans"] == [20.0, 60.0]
     assert scenario_dict(results2, idx)["Ts"] == [40.0, 120.0]
     assert scenario_dict(results2, idx)["prod"] == [670.0, 2010.0]
+
+def test_clean():
+    """
+    tests that clean() is correctly translating nan -> None for json.dump and that a normal number is unchanged
+    """
+    assert clean(67) == 67.0
+    assert clean(np.nan) is None
+
+test_symlog_x()
+test_snapshot_indices()
+test_scenario_dict()
+test_clean()
+print("all tests passed!")

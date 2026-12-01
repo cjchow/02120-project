@@ -1,4 +1,4 @@
-from main import optical_depth, productivity, food_web_step, recovery_time, run, T0
+from main import optical_depth, productivity, food_web_step, recovery_time, run, T0, years_where, first_low
 import numpy as np
 
 def test_optical_depth():
@@ -112,9 +112,36 @@ def test_control():
     biggest_gap_web = np.max(np.abs(web - 1.0))
     assert abs(biggest_gap_web) < 1e-9
 
+def test_years_where():
+    """
+    tests that the mask is masking and that the time step is right and they're being multipleied correctly
+    
+    - in mask, True means += 1
+    - t[1] - t[0] means 1 time step in years (in my model it should be 1/365.25 (aka 1 day)-- can also be whatever (0.5 in test case))
+    - above 2 multiplied = total time in years it was True
+    """
+
+    t= np.array([0, 0.5, 1.0, 1.5, 2.0])
+    mask = np.array([False, True, True, True, False])
+    assert abs(years_where(t, mask) - 1.5) < 1e-9
+    
+def test_first_low():
+    """
+    checks that first_low is correctly computing if each index in a np.array is less than a threshhold and assigning T if is and F if not, and returning the first T (if any, else nan)
+    """
+    t = np.array([0, 0.5, 1, 1.5, 2])
+    x = np.array([1.0, 0.5, 0.05, 0.02, 0.3])
+    threshhold = 0.1
+    assert first_low(t, x, threshhold) == 1
+
+    x2 = np.array([1.0, 67, 6.7, 12345, 6789])
+    assert np.isnan(first_low(t, x2, threshhold))
+
 test_control()
 test_recovery_time()
 test_optical_depth()
 test_productivity()
 test_food_web_step()
+test_years_where()
+test_first_low()
 print("all tests passed!")
