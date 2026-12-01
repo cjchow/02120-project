@@ -3,6 +3,7 @@
 This is a coupled climate model in Python that compares to Bardeen et al. 2017 and Brugger et al. 2017. It strives to answer the question, to what extent did the asteroid impact from the Cretaceous-Paleogene boundary event (K-Pg event) impact ecosystems? 
 
 Link to app: https://02120-project-project.vercel.app/ 
+
 Link to app video walkthrough: https://drive.google.com/file/d/1-7MwD2ej2obQrfSVRAb3fhZEvjjFabDG/view?usp=sharing
 
 ## Organization
