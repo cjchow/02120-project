@@ -215,12 +215,32 @@ aside { display: flex; flex-direction: column; gap: 10px; min-width: 0; min-heig
   <section class="notes" aria-label="Notes">
         <!-- Each <details> is a click-to-open section, closed by default. Christina writes the text inside. -->
         <details open>
-        <summary>Reading the graphs</summary>
+        <summary>The Question</summary>
+        <p>The question my project aimed to answer was, &ldquo;How much did the K-Pg asteroid impact disrupt ecosystem climate and life?&rdquo; To answer this, I combined 2 scientifically-backed research papers, Bardeen et al. and Brugger et al., which simulated the asteroid impact by the soot or sulfate released into the atmosphere. Both of those papers&rsquo; models require supercomputers, so mine is a simplified coupled climate model that does not require one. Both soot and sulfate block out sunlight, subsequently impacting the temperature, photosynthesis, and food web biomass.</p>
+        <p>The on/off switches at the top allow a user to toggle between neither soot nor sulfate (the control), soot only (like Bardeen et al.&rsquo;s paper), sulfate only (like Brugger et al.&rsquo;s paper), or both as in my model. These graphs display the results from my simulation, which was checked against both papers, and indicate that the K-Pg asteroid impact was devastating for ecosystem climate and life: the Impact Winter included 10.8 years below freezing; 9.4 years had less than 10% of normal photosynthesis production; and it took biomass between 17.5 and 23.5 years to recover to 75% of pre-impact population levels.</p>
+        </details>
+        <details>
+        <summary>How the Model Works</summary>
+        <p>The model first calculates the thickness of soot and sulfate in the sky, which blocks out sunlight. The amount of sunlight then impacts ocean temperature and photosynthesis, and the latter subsequently affects food web levels as well.</p>
+        <p>The temperature of the ocean is divided into two categories, Surface Temperature and Deep Ocean Temperature, which are analogous to two connected tanks, one on top of the other, with a blocked faucet representing the decreased amount of sunlight and heat the Surface Temperature tank receives. The drain, or heat lost to space due to natural processes, also slows, but not as suddenly as the faucet, and the difference between the rate of heat into the system and the rate of heat out of the system is what causes the drastic drop in temperatures. The bottom Deep Ocean Temperature tank changes temperature very slowly, which initially mitigates cooling, but later slows down recovery, as it acts as a big storage of heat.</p>
+        <p>In addition to affecting temperature, sunlight also impacts photosynthesis, as photosynthesis cannot occur with less than 1% of normal amounts of sunlight. Temperature also impacts photosynthesis, as enzymes vital in photosynthetic processes slow production in colder temperatures.</p>
+        <p>The food web is divided into Producers, Prey, and Predators, and is also dependent on the amount of photosynthesis. The food web only acts in one direction, where the next day&rsquo;s prey calculations only take into account death by starvation and not death by consumption by predators. While the K-Pg impact did culminate in the extinction of the dinosaurs, this food web model preserves a small population of survivors of 0.01% of normal population. Although it never kicks in in this model, this safety net protects against scenarios with higher soot or sulfate concentrations, ensuring that the model won&rsquo;t crash and population levels won&rsquo;t flatline.</p>
+        </details>
+        <details>
+        <summary>Reading the Graphs</summary>
         <p>The x-axes mark time, which stretches out the first year with monthly steps, then counts on a log scale until 60 years have elapsed. Hover over the graphs for exact values.</p>
         <p>The dashed grey line displays the no-impact control, or no soot or sulfate in the sky. It remains constant at 15&deg;C (288 K) to ensure that each scenario is balanced, or that there is no drift when nothing happens.</p>
         </details>
         <details>
-        <summary>The animals</summary>
+        <summary>Checks and Limitations</summary>
+        <p>Every function in my model has a corresponding test function to ensure that the math is being calculated correctly in the code. There are also different checks&ndash;comparing a control scenario to constant temperature and food web levels, the soot only to Bardeen et al.&rsquo;s paper, and the sulfate only to Brugger et al.&rsquo;s paper&ndash;which also confirm that my model agrees with these scientifically-backed papers. However, my model also includes some important limitations: the food web level calculations only reflect bottom-up changes. This is because it is assumed that in an impact winter, top-down effects to a food web are insignificant, as the amount that die due to consumption by a higher food level is negligible compared to the amount that die from lack of resources or a hostile environment. Another important limitation to highlight is a variation from Brugger et al.&rsquo;s paper. At tau=2, my model shows 13.54% of sunlight gets through, but Brugger et al.&rsquo;s sulfate paper reports 1.3%. So my model is not a perfect match to the conclusions of the papers by Bardeen et al. and Brugger et al., but reaches the same conclusion that ecosystems were devastated by the K-Pg impact.</p>
+        </details>
+        <details>
+        <summary>Summary</summary>
+        <p>The text below the graphs exhibits further information about the Impact Winter, such as the number of years below freezing and the largest drop in temperature. Overall, this data supports that the K-Pg asteroid impact resulted in catastrophic ecosystem collapse and devastating climate and life effects.</p>
+        </details>
+        <details>
+        <summary>The Animals</summary>
         <p>The animals at the bottom are drawings proportional to the model&rsquo;s food web levels. This model is a global-mean model that compares the percentage of each food web level to normal levels, and does not count specific species populations, but sample species are shown to demonstrate relative herd sizes under each scenario. A full herd is set at 8 prey and 6 predators for land and 6 groups of prey and 2 predators for the sea (assumed sizes), which update in each scenario to reflect its lowest point, saving at least 1 survivor as the refugia. The ferns, trees, and plankton (green dots) represent the producer level; the <i>Pachycephalosaurus</i>, <i>Triceratops</i>, <i>Alamosaurus</i>, fish, ammonites, belemnites, and turtles are the prey; and the <i>Tyrannosaurus rex</i>, <i>Quetzalcoatlus</i>, <i>Mosasaurus</i>, and plesiosaur are the predators. All species are from the late Cretaceous period, although <i>Quetzalcoatlus</i> is not a dinosaur but a pterosaur and the plesiosaur and <i>Mosasaurus</i> are marine reptiles.</p>
         </details>
         <p class="params">Graphs show output of <code>run()</code> (exported by <code>export_data.py</code> to <code>data.json</code>) with soot &tau; = 8.0, lasting 1.5 yr, and sulfate &tau; = 2.0, lasting 3.0 yr.</p>
@@ -670,7 +690,7 @@ const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).
 const C = { ink: css('--ink'), card: css('--card'), line: css('--line'), brown: css('--brown'),
   green: css('--green-ink'), violet: css('--violet-ink'), pink: css('--pink-ink'), yellow: css('--yellow-ink'),
   greenF: css('--green'), yellowF: css('--yellow') };
-const NAMES = { both: 'Soot + sulfate', soot: 'Soot only (Bardeen-like)', sulfate: 'Sulfate only (Brugger-like)', neither: 'Neither (control)' };
+const NAMES = { both: 'Soot + sulfate', soot: 'Soot only (like Bardeen et al.)', sulfate: 'Sulfate only (like Brugger et al.)', neither: 'Neither (control)' };
 let X, YRS, HOVER_T;  // set once data.json has loaded
 const when = y => y < 1 ? (Math.round(y * 12) === 0 ? 'impact' : 'month ' + Math.round(y * 12)) : 'year ' + Math.round(y);
 const TICKS = { tickvals: [0, 0.5, 1, 2, 1 + Math.log10(20), 1 + Math.log10(60)], ticktext: ['0', '6 mo', '1 yr', '10', '20', '60 yr'] };
